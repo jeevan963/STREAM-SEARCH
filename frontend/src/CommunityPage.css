@@ -1,0 +1,324 @@
+
+.community-page {
+  min-height: 75vh;
+  padding: 70px 8%;
+  background: #101010;
+  color: #f1f1f1;
+}
+
+.community-auth-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 430px;
+  align-items: center;
+  gap: 80px;
+}
+
+.community-eyebrow {
+  color: #999;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.community-intro h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.community-intro h1 span {
+  color: #a7b9d2;
+}
+
+.community-description {
+  color: #aaa;
+  line-height: 1.8;
+  font-size: 15px;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.community-auth-card {
+  background: #181818;
+  border: 1px solid #303030;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.community-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  background: #101010;
+  border-radius: 9px;
+  margin-bottom: 30px;
+}
+
+.community-auth-tabs button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px;
+  background: transparent;
+  color: #999;
+  font-size: 13px;
+}
+
+.community-auth-tabs button.selected {
+  background: #292929;
+  color: #fff;
+}
+
+.community-auth-card h2 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.community-form-description {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.community-auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.community-auth-card label {
+  font-size: 13px;
+  color: #ccc;
+  margin-bottom: 8px;
+}
+
+.community-auth-card input {
+  width: 100%;
+  background: #101010;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 13px 14px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 19px;
+}
+
+.community-auth-card input:focus {
+  border-color: #8296b3;
+}
+
+.community-primary-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #dce4ef;
+  color: #141414;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 8px;
+  transition: background 0.2s ease;
+}
+
+.community-primary-button:hover {
+  background: #fff;
+}
+
+.community-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.community-security-note {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 22px;
+}
+
+.community-error,
+.community-success {
+  padding: 11px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.community-error {
+  color: #ffb4b4;
+  background: #351d1d;
+  border: 1px solid #663333;
+}
+
+.community-success {
+  color: #b8dfc1;
+  background: #1b3023;
+  border: 1px solid #31553c;
+}
+
+.community-account {
+  max-width: 550px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.community-account-icon {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: #283343;
+  color: #dce4ef;
+  font-size: 30px;
+}
+
+.community-account h1 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.community-profile-card {
+  background: #181818;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 30px 0;
+  text-align: left;
+}
+
+.community-profile-card div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #303030;
+}
+
+.community-profile-card div:last-child {
+  border-bottom: none;
+}
+
+.community-profile-card span {
+  color: #888;
+  font-size: 13px;
+}
+
+.community-profile-card strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.community-loading {
+  text-align: center;
+  padding: 100px 20px;
+  color: #aaa;
+}
+
+@media (max-width: 850px) {
+  .community-auth-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 500px;
+  }
+
+  .community-intro {
+    text-align: center;
+  }
+
+  .community-intro .community-description {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .community-page {
+    padding: 45px 18px;
+  }
+
+  .community-auth-card {
+    padding: 22px;
+  }
+
+  .community-account h1 {
+    font-size: 27px;
+  }
+
+  .community-profile-card div {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .community-profile-card strong {
+    text-align: left;
+  }
+}
+
+.community-account-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.community-account-actions button {
+  flex: 1;
+}
+
+.community-logout-button {
+  padding: 13px 20px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: transparent;
+  color: #f1f1f1;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.community-logout-button:hover {
+  background: #292929;
+}
+
+@media (max-width: 500px) {
+  .community-account-actions {
+    flex-direction: column;
+  }
+}
+
+.community-account-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.community-account-actions button {
+  flex: 1;
+}
+
+.community-logout-button {
+  padding: 13px 20px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: transparent;
+  color: #f1f1f1;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.community-logout-button:hover {
+  background: #292929;
+}
+
+@media (max-width: 500px) {
+  .community-account-actions {
+    flex-direction: column;
+  }
+}

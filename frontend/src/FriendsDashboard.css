@@ -1,0 +1,352 @@
+
+.friends-dashboard {
+  width: 100%;
+  max-width: 900px;
+  margin: 45px auto 0;
+  text-align: left;
+}
+
+.friends-heading {
+  margin-bottom: 28px;
+}
+
+.friends-heading h2 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.friends-heading > p:last-child {
+  color: #aaa;
+}
+
+.friends-section {
+  background: #181818;
+  border: 1px solid #303030;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.friends-section h3 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.friend-search-form {
+  display: flex;
+  gap: 12px;
+}
+
+.friend-search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  background: #101010;
+  color: #fff;
+}
+
+.friend-search-form button,
+.friend-card button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #e50914;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.friend-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #303030;
+}
+
+.friend-card:last-child {
+  border-bottom: none;
+}
+
+.friend-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.friend-info span,
+.friends-empty {
+  color: #999;
+  font-size: 14px;
+}
+
+.friend-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.friend-card .friend-decline-button {
+  background: #333;
+  color: #eee;
+}
+
+.friend-status {
+  color: #75c991;
+  font-size: 13px;
+}
+
+.friend-results {
+  margin-top: 12px;
+}
+
+@media (max-width: 500px) {
+  .friends-section {
+    padding: 16px;
+  }
+
+  .friend-search-form {
+    flex-direction: column;
+  }
+
+  .friend-actions {
+    flex-direction: column;
+  }
+
+  .friend-card {
+    align-items: flex-start;
+  }
+}
+
+
+/* MY OTT SUBSCRIPTIONS */
+
+.ott-subscriptions-section > p {
+  color: #a1a1aa;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0 18px;
+}
+
+.ott-add-form {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.ott-add-form select {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 14px;
+  background: #181818;
+  color: #f1f1f1;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.ott-add-form select:focus {
+  border-color: #777;
+}
+
+.ott-add-form button {
+  padding: 12px 18px;
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ott-add-form button:hover {
+  background: #c40812;
+}
+
+.ott-add-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ott-subscription-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ott-subscription-card {
+  background: #181818;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.ott-subscription-card .friend-info span {
+  color: #a1a1aa;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.ott-subscription-card .friend-actions button {
+  padding: 9px 15px;
+  border-radius: 7px;
+}
+
+@media (max-width: 600px) {
+  .ott-add-form {
+    flex-direction: column;
+  }
+
+  .ott-add-form select,
+  .ott-add-form button {
+    width: 100%;
+  }
+
+  .ott-subscription-card {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ott-subscription-card .friend-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* NOTIFICATIONS */
+
+.notifications-section {
+  margin-top: 24px;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.notifications-header h3 {
+  margin: 0;
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  background: #181818;
+}
+
+.notification-card.unread {
+  border-left: 3px solid #8da8c7;
+}
+
+.notification-card.read {
+  opacity: 0.7;
+}
+
+.notification-info p {
+  margin: 0 0 6px;
+  color: #f1f1f1;
+}
+
+.notification-info span {
+  color: #999;
+  font-size: 12px;
+}
+
+.notifications-header button,
+.notification-card button {
+  padding: 9px 14px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #252525;
+  color: #f1f1f1;
+  cursor: pointer;
+}
+
+.notifications-header button:hover,
+.notification-card button:hover {
+  background: #333;
+}
+
+@media (max-width: 600px) {
+  .notification-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notifications-header {
+    align-items: flex-start;
+  }
+}
+
+
+/* REMOVE FRIEND BUTTON */
+
+.friend-remove-button {
+  padding: 9px 14px;
+  border: 1px solid #654343;
+  border-radius: 8px;
+  background: #281b1b;
+  color: #e6aaaa;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.friend-remove-button:hover {
+  background: #422525;
+}
+/* NOTIFICATION HISTORY CONTROLS */
+
+.notification-history-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.notification-history-toggle p {
+  color: #999;
+  font-size: 13px;
+}
+
+.notification-history-toggle button,
+.hide-history-button {
+  padding: 9px 14px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #222;
+  color: #ddd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.notification-history-toggle button:hover,
+.hide-history-button:hover {
+  background: #333;
+  border-color: #777;
+  color: #fff;
+}
+
+.hide-history-button {
+  margin-bottom: 14px;
+}
