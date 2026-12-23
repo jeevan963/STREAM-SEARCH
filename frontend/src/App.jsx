@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import CommunityPage from './communityPage.jsx'
+import CommunityPage from './CommunityPage.jsx'
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 import './App.css'
