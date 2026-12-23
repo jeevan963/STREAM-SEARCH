@@ -350,3 +350,126 @@
 .hide-history-button {
   margin-bottom: 14px;
 }
+
+/* FRIEND OTT SUBSCRIPTIONS POPUP */
+
+.friend-ott-section {
+  margin-top: 24px;
+  padding: 24px;
+  background: #181818;
+  border: 1px solid #383838;
+  border-radius: 14px;
+  animation: friendOttFadeIn 0.25s ease;
+}
+
+.friend-ott-section h3 {
+  color: #f5f5f5;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.friend-ott-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.friend-ott-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #202020;
+  border: 1px solid #353535;
+  border-radius: 10px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.friend-ott-card:hover {
+  background: #252525;
+  border-color: #555;
+}
+
+.friend-ott-card strong {
+  color: #f1f1f1;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.friend-ott-card button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #e50914;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.friend-ott-card button:hover {
+  background: #c40812;
+  transform: translateY(-1px);
+}
+
+.friend-ott-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* CLOSE BUTTON */
+.friend-ott-section > button {
+  padding: 9px 16px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #252525;
+  color: #eee;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.friend-ott-section > button:hover {
+  background: #383838;
+}
+
+/* POPUP MESSAGES */
+.friend-ott-section .community-success,
+.friend-ott-section .community-error {
+  margin: 12px 0;
+}
+
+/* ANIMATION */
+@keyframes friendOttFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+  .friend-ott-section {
+    padding: 16px;
+  }
+
+  .friend-ott-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .friend-ott-card button {
+    width: 100%;
+  }
+}
