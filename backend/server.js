@@ -25,6 +25,17 @@ app.use(cors({
 
 app.use(express.json());
 app.use(cookieParser());
+// Prevent caching of authenticated user data
+app.use([
+  "/api/auth",
+  "/api/friends",
+  "/api/subscriptions",
+  "/api/sharing",
+  "/api/notifications",
+], (req, res, next) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  next();
+});
 app.use("/api/auth", authRoutes);
 app.use("/api/friends", friendRoutes);
 app.use("/api/subscriptions", subscriptionRoutes);
