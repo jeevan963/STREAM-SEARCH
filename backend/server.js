@@ -24,15 +24,6 @@ app.use("/api/notifications", notificationRoutes);
 app.get("/", (req, res) => {
   res.send("STREAM SEARCH Backend is running!");
 });
-app.listen(PORT, async () => {
-  try {
-    await prisma.$connect();
-    console.log("PostgreSQL connected successfully!");
-    console.log(`STREAM SEARCH server running on port ${PORT}`);
-  } catch (error) {
-    console.error("Database connection failed:", error);
-  }
-});
 
 app.get("/api/test-db", async (req, res) => {
   try {
@@ -114,42 +105,16 @@ app.get("/api/search", async (req, res) => {
 });
 
 
-app.get("/api/trending/movies", async (req, res) => {
-  try {
-    const data = await tmdbRequest(
-      "/trending/movie/week",
-      {
-        language: "en-IN",
-        page: 1,
-      }
-    );
 
-    res.json({
-      success: true,
-      results: data.results,
-    });
-
-  } catch (error) {
-    console.error("Trending Movies Error:", error.message);
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to fetch trending movies",
-    });
-  }
-});
-
-// api to fetch trending movies, including both global and Indian-produced movies
+// API: Fetch trending movies (Worldwide + Indian)
 app.get("/api/trending/movies", async (req, res) => {
   try {
     const [worldwideData, indianData] = await Promise.all([
-      // Global weekly trending movies
       tmdbRequest("/trending/movie/week", {
         language: "en-IN",
         page: 1,
       }),
 
-      // Popular Indian-produced movies
       tmdbRequest("/discover/movie", {
         language: "en-IN",
         with_origin_country: "IN",
@@ -159,10 +124,27 @@ app.get("/api/trending/movies", async (req, res) => {
       }),
     ]);
 
+    // Combine both collections without duplicate movies
+    const combinedMovies = [
+      ...worldwideData.results,
+      ...indianData.results,
+    ];
+
+    const uniqueMovies = Array.from(
+      new Map(
+        combinedMovies.map((movie) => [movie.id, movie])
+      ).values()
+    );
+
+    // Sort by popularity
+    uniqueMovies.sort(
+      (a, b) => b.popularity - a.popularity
+    );
+
     res.json({
       success: true,
-      worldwide: worldwideData.results,
-      indian: indianData.results,
+      total: uniqueMovies.length,
+      results: uniqueMovies,
     });
 
   } catch (error) {
@@ -174,6 +156,7 @@ app.get("/api/trending/movies", async (req, res) => {
     });
   }
 });
+
 
 
 
@@ -550,8 +533,7 @@ app.get("/api/ott/plans/:id", async (req, res) => {
 });
 
 //API to search OTT subscription plans by name or provider name
-app.get("//api/ottsearch", async (req, res) => {
-  try {
+app.get("/api/ott/search", async (req, res) => {  try {
     const { q } = req.query;
 
     if (!q || !q.trim()) {
@@ -1020,3 +1002,23 @@ app.get("/api/ott/compare", async (req, res) => {
     });
   }
 });
+
+ // Start server only after successful database connection
+const startServer = async () => {
+  try {
+    await prisma.$connect();
+
+    console.log("PostgreSQL connected successfully!");
+
+    app.listen(PORT, () => {
+      console.log(`STREAM SEARCH server running on port ${PORT}`);
+    });
+
+  } catch (error) {
+    console.error("Database connection failed:", error);
+
+    process.exit(1);
+  }
+};
+
+startServer();
