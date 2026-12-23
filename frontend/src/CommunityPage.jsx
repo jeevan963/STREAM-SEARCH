@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./CommunityPage.css";
 import FriendsDashboard from "./FriendsDashboard.jsx";
 
-const API = `${(import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "")}/api`;
+const API = "/api";
 function CommunityPage({ goHome}) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);

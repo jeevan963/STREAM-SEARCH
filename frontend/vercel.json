@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://stream-search-422b.onrender.com/api/:path*"
+    }
+  ]
+}

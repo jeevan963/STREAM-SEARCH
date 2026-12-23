@@ -1,8 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import CommunityPage from './CommunityPage.jsx'
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
-
+const API_BASE = "";
 import './App.css'
 
 // Reusable movie section
