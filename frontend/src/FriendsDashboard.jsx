@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import "./FriendsDashboard.css";
 
-const API = "/api";
-
+const API = `${(import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "")}/api`;
 function FriendsDashboard() {
   const [friends, setFriends] = useState([]);
   const [requests, setRequests] = useState([]);

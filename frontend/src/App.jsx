@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import CommunityPage from './communityPage.jsx'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 import './App.css'
 
@@ -399,7 +400,7 @@ const [activePage, setActivePage] = useState('home')
       setSearchTVShows([])
 
       const response = await fetch(
-        `/api/search?query=${encodeURIComponent(query)}`
+        `${API_BASE}/api/search?query=${encodeURIComponent(query)}`
       )
 
       const data = await response.json()
@@ -425,7 +426,7 @@ const [activePage, setActivePage] = useState('home')
   useEffect(() => {
     async function fetchTrendingMovies() {
       try {
-        const response = await fetch('/api/trending/movies')
+        const response = await fetch(`${API_BASE}/api/trending/movies`)
 
         if (!response.ok) {
           throw new Error('Failed to fetch trending movies')
@@ -457,7 +458,7 @@ const [activePage, setActivePage] = useState('home')
         setOttLoading(true)
         setOttError('')
 
-        const response = await fetch('/api/ott/plans')
+        const response = await fetch(`${API_BASE}/api/ott/plans`)
 
         if (!response.ok) {
           throw new Error('Failed to fetch OTT plans')
@@ -507,7 +508,7 @@ useEffect(() => {
           )
 
           const response = await fetch(
-            `/api/telecom/search?q=${encodeURIComponent(provider.provider_name)}`
+            `${API_BASE}/api/telecom/search?q=${encodeURIComponent(provider.provider_name)}`
           )
 
           if (!response.ok) {
@@ -576,8 +577,8 @@ useEffect(() => {
       const isTV = selectedMovie.mediaType === 'tv'
 
       const endpoint = isTV
-        ? `/api/tv/${selectedMovie.id}`
-        : `/api/movies/${selectedMovie.id}`
+        ? `${API_BASE}/api/tv/${selectedMovie.id}`
+        : `${API_BASE}/api/movies/${selectedMovie.id}`
 
       const response = await fetch(endpoint)
 

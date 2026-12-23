@@ -9,9 +9,19 @@ import friendRoutes from "./routes/friendRoutes.js";
 import subscriptionRoutes from "./routes/subscriptionRoutes.js";
 import sharingRoutes from "./routes/sharingRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
+import cors from "cors";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,
+}));
 
 app.use(express.json());
 app.use(cookieParser());
